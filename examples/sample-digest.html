@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日财经要闻 — 2026/12/22 09:00</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #24292f; line-height: 1.6;
+    font-size: 15px;
+  }
+  .container { max-width: 880px; margin: 0 auto; padding: 16px; }
+  /* 页头 */
+  .header { background: #fff; border: 1px solid #e4e7eb; border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
+  .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+  .header .meta { margin-top: 5px; font-size: 13px; color: #6a737d; }
+  .header .meta b { color: #24292f; }
+  /* 今日速览 */
+  .day-brief { background: #f0f7ff; border: 1px solid #cfe3fb; border-left: 4px solid #2f6fb8; border-radius: 10px; padding: 13px 18px; margin-bottom: 14px; }
+  .day-brief-label { font-size: 13px; font-weight: 700; color: #2f6fb8; letter-spacing: 2px; margin-bottom: 4px; }
+  .day-brief p { font-size: 15.5px; color: #1d3b60; }
+  /* 数据状态 */
+  .status-warn { background: #fdf0f0; border: 1px solid #f2c4c4; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; color: #8a3030; }
+  .status-warn ul { margin: 6px 0 0 18px; }
+  .status-warn li { margin: 2px 0; }
+  /* 栏目 */
+  .group { margin-bottom: 18px; }
+  .group-title { font-size: 16px; font-weight: 700; padding: 4px 2px 10px; display: flex; align-items: baseline; gap: 10px; }
+  .group-count { font-size: 12px; font-weight: 400; color: #98a1ab; }
+  .group-source { font-size: 12px; font-weight: 400; color: #b0b8c0; margin-left: auto; }
+  /* 卡片网格：一行两个 */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card {
+    background: #fff; border: 1px solid #e8eaee; border-radius: 14px;
+    padding: 14px 15px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+    transition: box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+    min-height: 118px;
+  }
+  .card:hover { box-shadow: 0 6px 18px rgba(30,40,60,.10); transform: translateY(-2px); border-color: #d5d9df; }
+  .card:focus-visible { outline: 2px solid #2f6fb8; outline-offset: 2px; }
+  .card-title {
+    font-size: 15.5px; font-weight: 600; line-height: 1.45; color: #24292f;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-summary {
+    font-size: 13.5px; color: #6a737d; line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-foot { margin-top: auto; padding-top: 6px; display: flex; align-items: center; gap: 8px; }
+  .card-time { font-size: 12px; color: #a2abb4; }
+  .card-badges { margin-left: auto; display: flex; gap: 6px; }
+  .fb { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .fb-politics { background: #fdeaea; color: #a12626; border: 1px solid #f3b8b8; }
+  .fb-context  { background: #eaf2fd; color: #22568a; border: 1px solid #b8d2f3; }
+  /* 风向信号 badge */
+  .card-sigs { margin-left: auto; display: flex; gap: 6px; }
+  .fb.sig-prelude { background: #fdf3e2; color: #a15c0a; border: 1px solid #f0d3a0; }
+  .fb.sig-policy  { background: #fdeaea; color: #a12626; border: 1px solid #f3b8b8; }
+  .fb.sig-market  { background: #eaf2fd; color: #22568a; border: 1px solid #b8d2f3; }
+  /* 顶部风向信号汇总 */
+  .signal-box { background: #fffdf5; border: 1px solid #f0e3c0; border-left: 4px solid #d9a13a; border-radius: 10px; padding: 13px 18px; margin-bottom: 14px; }
+  .signal-box-label { font-size: 13px; font-weight: 700; color: #a15c0a; letter-spacing: 2px; margin-bottom: 6px; }
+  .signal-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13.5px; font-weight: 600; }
+  .signal-stats .sig-prelude { color: #a15c0a; }
+  .signal-stats .sig-policy { color: #a12626; }
+  .signal-stats .sig-market { color: #22568a; }
+  .sig-prelude-list { margin-top: 10px; font-size: 13.5px; color: #6a4a12; }
+  .sig-prelude-list ul { margin: 6px 0 0 18px; }
+  .sig-prelude-list li { margin: 3px 0; }
+  .badge-untranslated { display: inline-block; margin-left: 6px; padding: 0 6px; font-size: 11px; font-weight: 400; color: #98a1ab; background: #f0f2f4; border-radius: 4px; vertical-align: 2px; }
+  .muted { color: #98a1ab; font-weight: 400; }
+  /* 弹窗 */
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(15,20,30,.45);
+    display: none; align-items: flex-start; justify-content: center;
+    padding: 5vh 14px 24px; overflow-y: auto; z-index: 50;
+  }
+  .modal-mask.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; max-width: 640px; width: 100%;
+    padding: 24px 24px 20px; position: relative;
+    box-shadow: 0 12px 40px rgba(10,20,40,.22);
+  }
+  .modal-close {
+    position: absolute; top: 10px; right: 12px; width: 32px; height: 32px;
+    border: none; background: #f0f2f4; border-radius: 50%; font-size: 20px; line-height: 1;
+    color: #6a737d; cursor: pointer;
+  }
+  .modal-close:hover { background: #e4e7eb; color: #24292f; }
+  .modal-group { font-size: 12.5px; color: #98a1ab; margin-bottom: 8px; }
+  .modal-title { font-size: 19px; font-weight: 700; line-height: 1.45; color: #1c2126; }
+  .modal-en { margin-top: 8px; font-size: 12.5px; color: #8b949e; line-height: 1.55; overflow-wrap: anywhere; }
+  .modal-sigs { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .modal-sig { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: #f6f7f9; color: #57606a; border: 1px solid #e4e7eb; }
+  .modal-flags { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .flag { display: block; padding: 6px 10px; border-radius: 7px; font-size: 13px; line-height: 1.6; }
+  .flag b { font-weight: 600; margin-right: 6px; }
+  .flag-politics { background: #fdeaea; border: 1px solid #f3b8b8; color: #a12626; }
+  .flag-context  { background: #eaf2fd; border: 1px solid #b8d2f3; color: #22568a; }
+  .modal-summary { margin-top: 14px; font-size: 15px; color: #343b42; line-height: 1.75; white-space: pre-wrap; }
+  .modal-link {
+    display: inline-block; margin-top: 16px; padding: 7px 16px; border-radius: 999px;
+    background: #2f6fb8; color: #fff; font-size: 13.5px; text-decoration: none; font-weight: 500;
+  }
+  .modal-link:hover { background: #28609f; }
+  /* 页脚 */
+  .footer { text-align: center; padding: 14px 0 24px; font-size: 12px; color: #98a1ab; }
+  @media (max-width: 560px) {
+    .container { padding: 10px; }
+    .header { padding: 14px 16px; }
+    .cards { gap: 9px; }
+    .card { padding: 12px 12px 10px; min-height: 104px; }
+    .card-title { font-size: 14.5px; }
+    .card-summary { font-size: 12.5px; }
+    .day-brief p { font-size: 14.5px; }
+    .modal { padding: 20px 16px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <h1>每日财经要闻</h1>
+    <div class="meta">数据时间 <b>2026/12/22 09:00</b> · 共 <b>6</b> 条 · 点击卡片查看详情 · 来源 Bloomberg / Reuters（via Google News）</div>
+  </header>
+  <div class="day-brief"><div class="day-brief-label">今日速览</div><p>美联储会议纪要释放谨慎降息信号，美债收益率小幅回落。
+全球云计算资本开支预期上调，半导体设备股领涨亚太市场。
+多国监管机构同步更新生成式 AI 模型透明度指引。
+中文开源社区发布多款轻量端侧推理与 Agent 编排工具（以上均为演示用虚构数据）。</p></div>
+  <div class="signal-box">
+  <div class="signal-box-label">🔔 今日风向信号</div>
+  <div class="signal-stats"><span class="sig-prelude">🟠 先手 1</span><span class="sig-policy">🔴 政策 3</span><span class="sig-market">🔵 市场 2</span></div>
+  <div class="sig-prelude-list"><b>先手信号（官宣前预热，比正式公布早数天到数周）1 条：</b><ul><li>多家 AI 实验室被曝商讨共享 Agent 评测基准</li></ul></div>
+</div>
+  <div class="status-warn" role="alert"><strong>⚠ 数据状态异常</strong><ul><li><b>Reuters 路透社</b> — 无数据（源缺失或为空）</li></ul></div>
+  <section class="group">
+  <h2 class="group-title">市场<span class="group-count">2 条</span><span class="group-source">Bloomberg 彭博社</span></h2>
+  <div class="cards"><div class="card" data-idx="0" role="button" tabindex="0" aria-label="查看详情">
+  <div class="card-title">纪要释放审慎降息路径信号，美债收益率小幅回落</div>
+  <div class="card-summary">最新公布的央行会议纪要强调需继续观察服务业通胀黏性，十年期国债收益率下行 4 个基点，市场对年内再降息一次的押注微升。</div>
+  <div class="card-foot"><span class="card-time">40 分钟前</span><div class="card-sigs"><span class="fb sig-policy" title="放松/收紧/取消/关税/降息 等政策动作">🔴 政策</span><span class="fb sig-market" title="跳涨/暴跌/创新高 等市场反应">🔵 市场</span></div><div class="card-badges"><span class="fb fb-context" title="含背景标注 1 条">📌 1</span></div></div>
+</div>
+<div class="card" data-idx="1" role="button" tabindex="0" aria-label="查看详情">
+  <div class="card-title">云计算资本开支预期上调，亚洲半导体设备股走强</div>
+  <div class="card-summary">多家云厂商上修明年数据中心资本开支指引，带动光刻、封装与高带宽存储产业链早盘集体高开。</div>
+  <div class="card-foot"><span class="card-time">1 小时前</span><div class="card-sigs"><span class="fb sig-market" title="跳涨/暴跌/创新高 等市场反应">🔵 市场</span></div><div class="card-badges"><span class="fb fb-context" title="含背景标注 1 条">📌 1</span></div></div>
+</div></div>
+</section>
+<section class="group">
+  <h2 class="group-title">科技<span class="group-count">1 条</span><span class="group-source">Bloomberg 彭博社</span></h2>
+  <div class="cards"><div class="card" data-idx="2" role="button" tabindex="0" aria-label="查看详情">
+  <div class="card-title">多家 AI 实验室被曝商讨共享 Agent 评测基准</div>
+  <div class="card-summary">知情人士称，数家头部模型团队正在讨论工具调用与长程任务可靠性的联合评测规范，以降低跨平台对比成本。</div>
+  <div class="card-foot"><span class="card-time">2 小时前</span><div class="card-sigs"><span class="fb sig-prelude" title="匿名信源/据传/正在讨论 —— 官宣前预热">🟠 先手</span></div><div class="card-badges"><span class="fb fb-context" title="含背景标注 1 条">📌 1</span></div></div>
+</div></div>
+</section>
+<section class="group">
+  <h2 class="group-title">商业<span class="group-count">1 条</span><span class="group-source">CNBC</span></h2>
+  <div class="cards"><div class="card" data-idx="3" role="button" tabindex="0" aria-label="查看详情">
+  <div class="card-title">战略供应链议题成焦点，多边贸易磋商重启</div>
+  <div class="card-summary">各方官员重返谈判桌，讨论关税豁免清单与关键矿产准入机制；原文使用较多单边措辞描述产业摩擦。</div>
+  <div class="card-foot"><span class="card-time">1 小时前</span><div class="card-sigs"><span class="fb sig-policy" title="放松/收紧/取消/关税/降息 等政策动作">🔴 政策</span></div><div class="card-badges"><span class="fb fb-politics" title="含措辞提示 1 条">⚠ 1</span><span class="fb fb-context" title="含背景标注 1 条">📌 1</span></div></div>
+</div></div>
+</section>
+<section class="group">
+  <h2 class="group-title">科技<span class="group-count">1 条</span><span class="group-source">New York Times 纽约时报</span></h2>
+  <div class="cards"><div class="card" data-idx="4" role="button" tabindex="0" aria-label="查看详情">
+  <div class="card-title">监管机构起草前沿模型透明度新指引</div>
+  <div class="card-summary">新草案拟要求高算力模型披露训练数据来源分类、红队测试摘要与事故通报流程，公开征求意见期为 60 天。</div>
+  <div class="card-foot"><span class="card-time">3 小时前</span><div class="card-sigs"><span class="fb sig-policy" title="放松/收紧/取消/关税/降息 等政策动作">🔴 政策</span></div><div class="card-badges"><span class="fb fb-context" title="含背景标注 1 条">📌 1</span></div></div>
+</div></div>
+</section>
+<section class="group">
+  <h2 class="group-title">AI<span class="group-count">1 条</span><span class="group-source">AIHOT AI 情报</span></h2>
+  <div class="cards"><div class="card" data-idx="5" role="button" tabindex="0" aria-label="查看详情">
+  <div class="card-title">开源社区发布轻量端侧推理引擎 v2.4，冷启动耗时再降 35%</div>
+  <div class="card-summary">新版本支持 4-bit 混合量化与跨平台 GPU 调度，在笔记本端运行 7B 级模型时内存占用降低约 20%。</div>
+  <div class="card-foot"><span class="card-time">20 分钟前</span><div class="card-badges"><span class="fb fb-context" title="含背景标注 1 条">📌 1</span></div></div>
+</div></div>
+</section>
+  <footer class="footer">由 RSSHub 每日新闻系统自动生成 · 文章版权归原作者所有</footer>
+</div>
+
+<div class="modal-mask" id="modal-mask">
+  <div class="modal" id="modal-box" role="dialog" aria-modal="true"></div>
+</div>
+
+<script id="digest-data" type="application/json">[{"t":"纪要释放审慎降息路径信号，美债收益率小幅回落","en":"Treasury Yields Ease After Minutes Signal Measured Rate Path","s":"最新公布的央行会议纪要强调需继续观察服务业通胀黏性，十年期国债收益率下行 4 个基点，市场对年内再降息一次的押注微升。","f":[{"y":"c","n":"基点（bp）为 0.01%；服务业通胀黏性指核心服务价格回落较慢，常被视作货币政策转向节奏的关键参考。"}],"l":"https://example.com/demo/markets-1","tm":"40 分钟前","g":"市场 · Bloomberg 彭博社","sg":["policy","market"]},{"t":"云计算资本开支预期上调，亚洲半导体设备股走强","en":"Asian Chip Toolmakers Rally on Raised Cloud Capex Forecasts","s":"多家云厂商上修明年数据中心资本开支指引，带动光刻、封装与高带宽存储产业链早盘集体高开。","f":[{"y":"c","n":"资本开支（Capex）反映企业在算力与基础设施上的长期投入强度。"}],"l":"https://example.com/demo/markets-2","tm":"1 小时前","g":"市场 · Bloomberg 彭博社","sg":["market"]},{"t":"多家 AI 实验室被曝商讨共享 Agent 评测基准","en":"Major AI Labs Discuss Shared Evaluation Benchmarks for Agents","s":"知情人士称，数家头部模型团队正在讨论工具调用与长程任务可靠性的联合评测规范，以降低跨平台对比成本。","f":[{"y":"c","n":"基准测试（Benchmark）用于横向比较不同模型的任务完成率与稳定性。"}],"l":"https://example.com/demo/tech-1","tm":"2 小时前","g":"科技 · Bloomberg 彭博社","sg":["prelude"]},{"t":"战略供应链议题成焦点，多边贸易磋商重启","en":"Trade Talks Resume Amid Debate Over Strategic Supply Chains","s":"各方官员重返谈判桌，讨论关税豁免清单与关键矿产准入机制；原文使用较多单边措辞描述产业摩擦。","f":[{"y":"p","n":"原文围绕贸易摩擦与供应链安全采用单方视角表述，此处仅客观转述磋商进展，不作立场评价。"},{"y":"c","n":"关税豁免清单指在特定周期内可申请减免临时关税的商品目录。"}],"l":"https://example.com/demo/cnbc-1","tm":"1 小时前","g":"商业 · CNBC","sg":["policy"]},{"t":"监管机构起草前沿模型透明度新指引","en":"Regulators Draft Updated Transparency Rules for Frontier Models","s":"新草案拟要求高算力模型披露训练数据来源分类、红队测试摘要与事故通报流程，公开征求意见期为 60 天。","f":[{"y":"c","n":"红队测试（Red Teaming）指主动模拟越狱、误导等对抗场景，提前发现模型风险。"}],"l":"https://example.com/demo/nyt-1","tm":"3 小时前","g":"科技 · New York Times 纽约时报","sg":["policy"]},{"t":"开源社区发布轻量端侧推理引擎 v2.4，冷启动耗时再降 35%","en":"开源社区发布轻量端侧推理引擎 v2.4，冷启动耗时再降 35%","s":"新版本支持 4-bit 混合量化与跨平台 GPU 调度，在笔记本端运行 7B 级模型时内存占用降低约 20%。","f":[{"y":"c","n":"4-bit 量化通过降低权重精度压缩显存占用，是个人设备本地部署模型的主流手段。"}],"l":"https://example.com/demo/aihot-1","tm":"20 分钟前","g":"AI · AIHOT AI 情报","sg":[]}]</script>
+<script>
+(function(){
+  var DATA;
+  try { DATA = JSON.parse(document.getElementById('digest-data').textContent); }
+  catch(e){ DATA = []; }
+  var mask = document.getElementById('modal-mask');
+  var box  = document.getElementById('modal-box');
+  function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':String(s); return d.innerHTML; }
+  function openModal(i){
+    var it = DATA[i]; if(!it) return;
+    var h = '';
+    h += '<button class="modal-close" id="modal-close" aria-label="关闭">\u00d7</button>';
+    h += '<div class="modal-group">' + esc(it.g) + ' \u00b7 ' + esc(it.tm) + '</div>';
+    h += '<h2 class="modal-title">' + esc(it.t) + '</h2>';
+    if (it.en) h += '<div class="modal-en">' + esc(it.en) + '</div>';
+    if (it.sg && it.sg.length){
+      var sm = { prelude: '\ud83d\udfe0 先手信号', policy: '\ud83d\udd34 政策动作', market: '\ud83d\udd35 市场反应' };
+      var sigHtml = '';
+      for (var k=0;k<it.sg.length;k++){ sigHtml += '<span class="modal-sig">' + (sm[it.sg[k]] || esc(it.sg[k])) + '</span>'; }
+      h += '<div class="modal-sigs">' + sigHtml + '</div>';
+    }
+    if (it.f && it.f.length){
+      h += '<div class="modal-flags">';
+      for (var k=0;k<it.f.length;k++){
+        var f = it.f[k];
+        h += f.y === 'p'
+          ? '<div class="flag flag-politics"><b>\u26a0 措辞提示</b>' + esc(f.n) + '</div>'
+          : '<div class="flag flag-context"><b>\ud83d\udccc 背景</b>' + esc(f.n) + '</div>';
+      }
+      h += '</div>';
+    }
+    if (it.s) h += '<p class="modal-summary">' + esc(it.s) + '</p>';
+    if (it.l) h += '<a class="modal-link" href="' + esc(it.l) + '" target="_blank" rel="noopener">阅读原文 \u2197</a>';
+    box.innerHTML = h;
+    mask.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+  }
+  function closeModal(){
+    mask.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function(ev){
+    var card = ev.target.closest ? ev.target.closest('.card') : null;
+    if (card) { openModal(parseInt(card.getAttribute('data-idx'), 10)); return; }
+    if (ev.target === mask) closeModal();
+  });
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') closeModal();
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      var el = document.activeElement;
+      if (el && el.classList && el.classList.contains('card')) {
+        ev.preventDefault();
+        openModal(parseInt(el.getAttribute('data-idx'), 10));
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Runtime outputs
+data/
+out/
+logs/
+digests/
+archive/
+news-data.json
+digest-zh.json
+article-text.json
+*.lock
+.env
+.DS_Store
+Thumbs.db

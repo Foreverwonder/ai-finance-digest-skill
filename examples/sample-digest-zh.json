@@ -1,0 +1,111 @@
+{
+  "generatedAt": "2026-12-22T09:00:00+08:00",
+  "translatedAt": "2026-12-22T09:12:00+08:00",
+  "dayBrief": "美联储会议纪要释放谨慎降息信号，美债收益率小幅回落。\n全球云计算资本开支预期上调，半导体设备股领涨亚太市场。\n多国监管机构同步更新生成式 AI 模型透明度指引。\n中文开源社区发布多款轻量端侧推理与 Agent 编排工具（以上均为演示用虚构数据）。",
+  "bloomberg": [
+    {
+      "feed": { "name": "Markets" },
+      "items": [
+        {
+          "title": "Treasury Yields Ease After Minutes Signal Measured Rate Path",
+          "titleZh": "纪要释放审慎降息路径信号，美债收益率小幅回落",
+          "summaryZh": "最新公布的央行会议纪要强调需继续观察服务业通胀黏性，十年期国债收益率下行 4 个基点，市场对年内再降息一次的押注微升。",
+          "description": "Demo synthetic item for preview rendering.",
+          "link": "https://example.com/demo/markets-1",
+          "pubDate": "2026-12-22T08:20:00+08:00",
+          "signals": ["policy", "market"],
+          "flags": [
+            { "type": "context", "note": "基点（bp）为 0.01%；服务业通胀黏性指核心服务价格回落较慢，常被视作货币政策转向节奏的关键参考。" }
+          ]
+        },
+        {
+          "title": "Asian Chip Toolmakers Rally on Raised Cloud Capex Forecasts",
+          "titleZh": "云计算资本开支预期上调，亚洲半导体设备股走强",
+          "summaryZh": "多家云厂商上修明年数据中心资本开支指引，带动光刻、封装与高带宽存储产业链早盘集体高开。",
+          "description": "Demo synthetic item for preview rendering.",
+          "link": "https://example.com/demo/markets-2",
+          "pubDate": "2026-12-22T07:45:00+08:00",
+          "signals": ["market"],
+          "flags": [
+            { "type": "context", "note": "资本开支（Capex）反映企业在算力与基础设施上的长期投入强度。" }
+          ]
+        }
+      ]
+    },
+    {
+      "feed": { "name": "Technology" },
+      "items": [
+        {
+          "title": "Major AI Labs Discuss Shared Evaluation Benchmarks for Agents",
+          "titleZh": "多家 AI 实验室被曝商讨共享 Agent 评测基准",
+          "summaryZh": "知情人士称，数家头部模型团队正在讨论工具调用与长程任务可靠性的联合评测规范，以降低跨平台对比成本。",
+          "description": "Demo synthetic item for preview rendering.",
+          "link": "https://example.com/demo/tech-1",
+          "pubDate": "2026-12-22T06:55:00+08:00",
+          "signals": ["prelude"],
+          "flags": [
+            { "type": "context", "note": "基准测试（Benchmark）用于横向比较不同模型的任务完成率与稳定性。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "cnbc": [
+    {
+      "feed": { "name": "Top News" },
+      "items": [
+        {
+          "title": "Trade Talks Resume Amid Debate Over Strategic Supply Chains",
+          "titleZh": "战略供应链议题成焦点，多边贸易磋商重启",
+          "summaryZh": "各方官员重返谈判桌，讨论关税豁免清单与关键矿产准入机制；原文使用较多单边措辞描述产业摩擦。",
+          "description": "Demo synthetic item for preview rendering.",
+          "link": "https://example.com/demo/cnbc-1",
+          "pubDate": "2026-12-22T07:10:00+08:00",
+          "signals": ["policy"],
+          "flags": [
+            { "type": "politics", "note": "原文围绕贸易摩擦与供应链安全采用单方视角表述，此处仅客观转述磋商进展，不作立场评价。" },
+            { "type": "context", "note": "关税豁免清单指在特定周期内可申请减免临时关税的商品目录。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "nytimes": [
+    {
+      "feed": { "name": "Technology" },
+      "items": [
+        {
+          "title": "Regulators Draft Updated Transparency Rules for Frontier Models",
+          "titleZh": "监管机构起草前沿模型透明度新指引",
+          "summaryZh": "新草案拟要求高算力模型披露训练数据来源分类、红队测试摘要与事故通报流程，公开征求意见期为 60 天。",
+          "description": "Demo synthetic item for preview rendering.",
+          "link": "https://example.com/demo/nyt-1",
+          "pubDate": "2026-12-22T05:30:00+08:00",
+          "signals": ["policy"],
+          "flags": [
+            { "type": "context", "note": "红队测试（Red Teaming）指主动模拟越狱、误导等对抗场景，提前发现模型风险。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "aihot": [
+    {
+      "feed": { "name": "AI 情报" },
+      "items": [
+        {
+          "title": "开源社区发布轻量端侧推理引擎 v2.4，冷启动耗时再降 35%",
+          "titleZh": "开源社区发布轻量端侧推理引擎 v2.4，冷启动耗时再降 35%",
+          "summaryZh": "新版本支持 4-bit 混合量化与跨平台 GPU 调度，在笔记本端运行 7B 级模型时内存占用降低约 20%。",
+          "description": "Demo synthetic item for preview rendering.",
+          "link": "https://example.com/demo/aihot-1",
+          "pubDate": "2026-12-22T08:40:00+08:00",
+          "signals": [],
+          "flags": [
+            { "type": "context", "note": "4-bit 量化通过降低权重精度压缩显存占用，是个人设备本地部署模型的主流手段。" }
+          ]
+        }
+      ]
+    }
+  ]
+}
