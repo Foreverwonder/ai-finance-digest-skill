@@ -1,13 +1,19 @@
+<p align="center">
+  <img src="docs/banner.svg" width="100%" alt="ai-finance-digest-skill banner"/>
+</p>
+
 # ai-finance-digest-skill（开源精简版 / Open-Source Edition）
 
 > **零付费 API、零新闻 Key 的每日全球财经与 AI 要闻抓取、双语客观标注与卡片式 HTML 摘要 Agent Skill**
 >
 > *Standalone, zero-API-key AI Agent Skill extracted cleanly (without upstream RSSHub bloat) to fetch 13 RSS feeds (Bloomberg, CNBC, NYT, AIHOT), bypass Node JA3 TLS blocks, enforce an Agent translation & objective `politics`/`context` annotation contract, tag policy/prelude/market signals, and render an offline card-grid HTML digest.*
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-green.svg)](scripts/generate-digest.mjs)
-[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-orange.svg)](SKILL.md)
-[![Edition](https://img.shields.io/badge/Edition-Standalone%20Open--Source-teal.svg)](#)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-fbbf24?style=flat-square&logo=github)](https://foreverwonder.github.io/ai-finance-digest-skill/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-green.svg?style=flat-square)](scripts/generate-digest.mjs)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-orange.svg?style=flat-square)](SKILL.md)
+
+👉 **[点击在线体验卡片式早报交互页（Live Interactive Demo）](https://foreverwonder.github.io/ai-finance-digest-skill/)** — 点击任意新闻卡片可弹出全文摘要、双语对照原题与 `politics` / `context` 客观标注（虚构演示数据）。
 
 本仓库是从私有生产工程剥离出来的**开源精简版（Open-Source Edition）**：**剔除了 9,300+ 文件的 RSSHub 上游克隆与一切个人飞书凭证**，只保留最核心、独立可复用的抓取、风向信号检测、并发互斥锁、双语标注契约与单文件 HTML 渲染器。
 
